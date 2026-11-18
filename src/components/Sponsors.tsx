@@ -15,7 +15,7 @@ interface Sponsor {
 const SPONSORS: Sponsor[] = [
     {
         title: 'Interactor',
-        subhead: 'The AI concierge for your business',
+        subhead: 'Agents for Everyone',
         url: 'https://interactor.ai',
     },
 ];
