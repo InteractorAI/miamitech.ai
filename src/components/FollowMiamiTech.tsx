@@ -310,7 +310,7 @@ export function FollowMiamiTech({ variant = 'panel', className = '' }: FollowMia
                 ) : (
                     <>
                         <p className="text-sm leading-relaxed text-fg-secondary">
-                            Get a weekly digest of upcoming events in your inbox. Never spam, leave anytime.
+                            Get important updates in your inbox. Never spam, leave anytime.
                         </p>
                         <button
                             onClick={() => openModal('follow')}
