@@ -352,6 +352,192 @@
     color: #d4008f;
   }
 
+  html.celebrating-hanukkah .site-spectrum {
+    background: linear-gradient(90deg, #2863a3, #83caff 24%, #f5faff 50%, #83caff 76%, #2863a3);
+    box-shadow: none;
+  }
+
+  .hanukkah-lights {
+    display: none;
+    width: 100%;
+    flex-shrink: 0;
+    cursor: pointer;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(10px, 2.5vw, 30px);
+    min-height: 41px;
+    padding-inline: clamp(9px, 3vw, 34px);
+    border-bottom: 1px solid #314c75;
+    background: radial-gradient(ellipse at 50% 0%, #23416f 0%, transparent 72%), #111e36;
+    color: #f4f8ff;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  html.celebrating-hanukkah .hanukkah-lights {
+    display: grid;
+  }
+
+  .hanukkah-greeting {
+    padding: 7px 9px;
+    border-radius: 5px;
+  }
+
+  .hanukkah-lights:hover .hanukkah-greeting,
+  .hanukkah-lights:focus-visible .hanukkah-greeting {
+    background-color: #507bb146;
+  }
+
+  html .hanukkah-lights:focus-visible {
+    outline: 1px solid #bddeff;
+    outline-offset: -2px;
+  }
+
+  .hanukkah-lights-string {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 520px;
+    height: 29px;
+  }
+
+  .hanukkah-lights-string:first-child {
+    justify-self: end;
+  }
+
+  .hanukkah-lights-string::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 12px;
+    border-bottom: 1px solid #7c97c2;
+    border-radius: 0 0 50% 50%;
+    opacity: 0.58;
+    content: '';
+  }
+
+  .hanukkah-lights-string span {
+    --bulb-color: #83caff;
+    --bulb-glow: #57a9ff;
+    position: relative;
+    width: 6px;
+    height: 9px;
+    margin-top: 13px;
+    border-radius: 50% 50% 48% 48%;
+    background: radial-gradient(ellipse at 44% 40%, #fff 0%, var(--bulb-color) 65%);
+    box-shadow: 0 0 6px 2px var(--bulb-glow), 0 0 15px 2px color-mix(in srgb, var(--bulb-glow) 60%, transparent);
+  }
+
+  .hanukkah-lights-string span::before {
+    position: absolute;
+    bottom: 100%;
+    left: 1px;
+    width: 4px;
+    height: 3px;
+    border-radius: 1px 1px 0 0;
+    background: #7c97c2;
+    content: '';
+  }
+
+  .hanukkah-lights-string span:nth-child(even) {
+    --bulb-color: #f5faff;
+    --bulb-glow: #bddeff;
+  }
+
+  .hanukkah-lights-string span:nth-child(3n + 2) {
+    height: 7px;
+  }
+
+  .hanukkah-lights-string span:first-child,
+  .hanukkah-lights-string span:last-child {
+    margin-top: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .hanukkah-lights-string span:nth-child(n + 7) {
+      display: none;
+    }
+
+    .hanukkah-lights-string span:nth-child(6) {
+      margin-top: 8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hanukkah-lights-string span:nth-child(3n + 1) {
+      animation: hanukkah-twinkle 2s ease-in-out 2;
+    }
+
+    .hanukkah-lights-string span:nth-child(3n + 2) {
+      animation: hanukkah-twinkle 2s 0.7s ease-in-out 2;
+    }
+  }
+
+  @keyframes hanukkah-twinkle {
+    50% { opacity: 0.67; }
+  }
+
+  .hanukkah-sparkles {
+    position: fixed;
+    inset: 43px 0 0;
+    z-index: 40;
+    overflow: hidden;
+    pointer-events: none;
+    animation: hanukkah-sparkles-fade 3.75s linear both;
+  }
+
+  .hanukkah-sparkles span {
+    --sparkle-color: #eaf8ff;
+    --sparkle-glow: #348eff;
+    position: absolute;
+    top: 0;
+    width: var(--sparkle-size);
+    height: var(--sparkle-size);
+    filter: drop-shadow(0 0 3px var(--sparkle-glow)) drop-shadow(0 0 7px var(--sparkle-glow));
+    animation: hanukkah-sparkles-fall var(--sparkle-duration) var(--sparkle-delay) linear both;
+  }
+
+  .hanukkah-sparkles span::before {
+    position: absolute;
+    inset: 0;
+    background: var(--sparkle-color);
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    content: '';
+  }
+
+  .hanukkah-sparkles span:nth-child(2n) {
+    --sparkle-color: #69c5ff;
+    --sparkle-glow: #2668dc;
+  }
+
+  .hanukkah-sparkles span:nth-child(3n)::before {
+    border-radius: 50%;
+    clip-path: none;
+    transform: scale(0.55);
+  }
+
+  @keyframes hanukkah-sparkles-fall {
+    0% { opacity: 0; transform: translate(0, -8px) rotate(-22deg) scale(0.45); }
+    14% { opacity: 1; }
+    80% { opacity: 0.88; }
+    100% { opacity: 0; transform: translate(var(--sparkle-drift), var(--sparkle-fall)) rotate(96deg) scale(0.65); }
+  }
+
+  @keyframes hanukkah-sparkles-fade {
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hanukkah-sparkles {
+      visibility: hidden;
+    }
+  }
+
   .about-panel-body {
     background-color: rgb(var(--bg-card));
     background-position: right 54%;

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { FollowMiamiTech } from './FollowMiamiTech';
 import { MiamiTechIntro } from './MiamiTechIntro';
+import { SiteSpectrum } from './SiteSpectrum';
 import { ThemeToggle } from './ThemeToggle';
 
 export function FocusedDirectoryLayout({
@@ -15,7 +16,7 @@ export function FocusedDirectoryLayout({
 }) {
     return (
         <div className="flex h-full flex-col overflow-hidden">
-            <div className={`site-spectrum h-1 shrink-0 bg-gradient-to-r from-accent-pink via-accent-blue to-accent-green ${loading ? 'animate-pulse' : ''}`} />
+            <SiteSpectrum loading={loading} />
             <header className="site-header z-10 grid shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-bg-border bg-bg-card px-5 py-3">
                 <Link
                     href="/"

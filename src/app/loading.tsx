@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { MobileNav } from '../components/MobileNav';
 import { areEventsEnabled } from '../lib/featureFlags';
 import { Panel } from '../components/TerminalBlock';
+import { SiteSpectrum } from '../components/SiteSpectrum';
 
 function TabSkeleton() {
     return (
@@ -106,7 +107,7 @@ export default function HomeLoading() {
     return (
         <div className="h-full flex flex-col overflow-hidden opacity-60 pointer-events-none transition-opacity duration-300">
             {/* Global quick-search modal */}
-            <div className="site-spectrum h-1 bg-gradient-to-r from-accent-pink via-accent-blue to-accent-green shrink-0 animate-pulse" />
+            <SiteSpectrum loading />
             <header className="site-header flex items-center justify-between px-5 py-3 bg-bg-card border-b border-bg-border shrink-0">
                 <Link href="/" className="text-2xl font-bold text-fg-primary tracking-tight cursor-pointer">
                     miamitech<span className="text-accent-pink">.ai</span>

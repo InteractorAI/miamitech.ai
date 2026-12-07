@@ -16,6 +16,7 @@ import { FollowMiamiTech } from '../components/FollowMiamiTech';
 import Link from 'next/link';
 import { MobileNav } from '../components/MobileNav';
 import { HomeScrollContainer } from '../components/HomeScrollContainer';
+import { SiteSpectrum } from '../components/SiteSpectrum';
 
 // Server-side data fetching
 import { SHEET_CONFIG, mappers, parseSheetCSV } from '../lib/googleSheets';
@@ -56,7 +57,7 @@ export default async function Dashboard() {
             {/* Global quick-search modal */}
             <QuickSearch />
 
-            <div className="site-spectrum h-1 bg-gradient-to-r from-accent-pink via-accent-blue to-accent-green shrink-0" />
+            <SiteSpectrum />
             <header className="site-header flex items-center justify-between px-5 py-3 bg-bg-card border-b border-bg-border shrink-0">
                 <Link href="/" className="cursor-pointer">
                     <h1 className="text-2xl font-bold text-fg-primary tracking-tight">

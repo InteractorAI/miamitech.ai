@@ -71,6 +71,11 @@ export default function RootLayout({
                     dangerouslySetInnerHTML={{
                         __html: `
               (function () {
+                const now = Date.now();
+                const hanukkahStart = Date.parse('2026-12-04T17:29:00-05:00');
+                const hanukkahEnd = Date.parse('2026-12-12T18:08:00-05:00');
+                document.documentElement.classList.toggle('celebrating-hanukkah', now >= hanukkahStart && now < hanukkahEnd);
+
                 const legacyThemes = {
                   'precision-light': 'miami-tech',
                   light: 'simple-light',
