@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 
 const bulbs = Array.from({ length: 12 }, (_, index) => <span key={index} />);
 const sparkles = Array.from({ length: 46 }, (_, index) => (
@@ -46,7 +46,8 @@ function lightUp(bar: HTMLButtonElement, reduceMotion: boolean) {
 }
 
 export function SiteSpectrum({ loading = false }: { loading?: boolean }) {
-    const [burst, setBurst] = useState(0);
+    const [waves, setWaves] = useState<number[]>([]);
+    const nextWaveId = useRef(0);
 
     return (
         <>
@@ -58,27 +59,30 @@ export function SiteSpectrum({ loading = false }: { loading?: boolean }) {
                 onClick={(event) => {
                     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     lightUp(event.currentTarget, reduceMotion);
-                    if (!reduceMotion) setBurst((previous) => previous + 1);
+                    if (!reduceMotion) {
+                        const waveId = nextWaveId.current++;
+                        setWaves((active) => [...active, waveId]);
+                    }
                 }}
             >
                 <span className="hanukkah-lights-string" aria-hidden="true">{bulbs}</span>
                 <span className="hanukkah-greeting">Happy Hanukkah</span>
                 <span className="hanukkah-lights-string" aria-hidden="true">{bulbs}</span>
             </button>
-            {burst > 0 && (
+            {waves.map((waveId) => (
                 <div
-                    key={burst}
+                    key={waveId}
                     className="hanukkah-sparkles"
                     aria-hidden="true"
                     onAnimationEnd={(event) => {
                         if (event.target === event.currentTarget && event.animationName === 'hanukkah-sparkles-fade') {
-                            setBurst(0);
+                            setWaves((active) => active.filter((id) => id !== waveId));
                         }
                     }}
                 >
                     {sparkles}
                 </div>
-            )}
+            ))}
         </>
     );
 }
