@@ -39,7 +39,17 @@ export function FocusedDirectoryLayout({
                     className="hidden min-h-0 overflow-y-auto overscroll-contain border-r border-bg-border bg-bg-primary min-[900px]:block"
                 >
                     <div className="border-b border-bg-border">
-                        <MiamiTechIntro />
+                        <MiamiTechIntro>
+                            <p className="mt-4 text-sm">
+                                <Link
+                                    href="/"
+                                    className="rounded-sm font-semibold text-fg-secondary transition-colors hover:text-accent-pink focus-visible:ring-2 focus-visible:ring-accent-pink"
+                                >
+                                    <span className="underline decoration-bg-border underline-offset-4">Explore the full directory</span>
+                                    <span aria-hidden="true" className="text-xs">&thinsp;→</span>
+                                </Link>
+                            </p>
+                        </MiamiTechIntro>
                     </div>
 
                     <div className="border-b border-bg-border">
